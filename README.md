@@ -17,7 +17,3 @@ License 1.1 (see LICENSE). It converts to Apache 2.0 on the change date.
 Veritas evidence verification, governed write approvals, multi-tenant
 policy, and audit export are the paid Enterprise tier. That source is not
 in this repository. See ee/README.md.
-
-## Demo video
-
-[Watch the 60-second demo](demo.mp4)
