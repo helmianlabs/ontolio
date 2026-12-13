@@ -22,6 +22,19 @@ export class Ontolio {
     return this.facts.filter(f => f.subject === subject &&
       (!predicate || f.predicate === predicate));
   }
+  // Walk the graph outward, hop by hop. Depth 1 is direct relations,
+  // depth 5 is five steps out: agent -> tool -> data -> policy -> approval.
+  traverse(id, maxDepth = 5) {
+    const seen = new Map([[id, 0]]); let frontier = [id];
+    for (let depth = 1; depth <= maxDepth; depth++) {
+      const next = [];
+      for (const cur of frontier)
+        for (const nb of this.neighbors(cur))
+          if (!seen.has(nb)) { seen.set(nb, depth); next.push(nb); }
+      frontier = next;
+    }
+    return [...seen.entries()].map(([node, depth]) => ({ node, depth }));
+  }
   neighbors(id) {
     const out = new Set();
     for (const f of this.facts) {

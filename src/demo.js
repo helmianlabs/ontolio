@@ -1,13 +1,11 @@
 
 import { Ontolio } from "./ontolio.js";
 const g = new Ontolio();
-g.entity("siteguard", "product", "SiteGuard");
-g.entity("agent:web", "agent", "Web agent");
-g.entity("site:shop", "site", "Customer site");
-g.fact("agent:web", "screened-by", "siteguard", "siteguard-screen");
-g.fact("site:shop", "injection-screen", "armed", "siteguard-screen");
-g.fact("site:shop", "evidence", "hash-verified", "veritas");
-console.log("Ontolio demo");
-for (const f of g.ask("site:shop"))
-  console.log(` ${f.subject} ${f.predicate} = ${f.object}  [${f.source}] sha256:${f.hash.slice(0,12)}...`);
-console.log(" neighbors of siteguard:", g.neighbors("siteguard").join(", "));
+g.fact("agent", "uses", "tool:browser", "runtime");
+g.fact("tool:browser", "reads", "data:customer-records", "runtime");
+g.fact("data:customer-records", "governed-by", "policy:pii", "policy-store");
+g.fact("policy:pii", "requires", "approval:human", "policy-store");
+g.fact("approval:human", "granted-by", "owner", "approval-log");
+console.log("Ontolio demo: five hops from agent");
+for (const { node, depth } of g.traverse("agent", 5))
+  console.log(` hop ${depth}  ${node}`);
